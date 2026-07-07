@@ -1,21 +1,19 @@
 package com.sportygroup.jackpot.processor.model.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 
-@Data
+@Getter
+@Setter
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
+@ToString
 @Entity
 @Table(name = "t_jackpot_reward")
 public class JackpotRewardEntity {
@@ -23,6 +21,7 @@ public class JackpotRewardEntity {
     @Column(name="id")
     private Long betId;
 
+    @ToString.Exclude
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "jackpot_id")
     private JackpotEntity jackpot;

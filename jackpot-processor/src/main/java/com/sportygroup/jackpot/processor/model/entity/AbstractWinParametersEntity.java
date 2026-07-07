@@ -3,23 +3,21 @@ package com.sportygroup.jackpot.processor.model.entity;
 import com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType;
 import com.sportygroup.jackpot.processor.model.JackpotWinStrategyType;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import lombok.experimental.Accessors;
 
-@Data
+@Getter
+@Setter
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class AbstractWinParametersEntity {
     @Id
     private int id;
 
+    @ToString.Exclude
     @OneToOne
     @JoinColumn(name = "jackpot_id")
     private JackpotEntity jackpotEntity;

@@ -30,7 +30,7 @@ public class IncreasePercentageJackpotWinStrategy implements WinStrategy {
         BigDecimal startPercentage = contributionParameters.getStartPercentage();
         log.debug("Calculating variable percentage startPercentage={}, jackpotLimit={}, currentJackpot={}", startPercentage, jackpotLimit, currentJackpot);
 
-        BigDecimal variablePercentage = currentJackpot.multiply(MILLION).divide(jackpotLimit, RoundingMode.HALF_UP);
+        BigDecimal variablePercentage = currentJackpot.divide(jackpotLimit, 6, RoundingMode.HALF_UP);
         if (variablePercentage.compareTo(BigDecimal.ONE) > 0) {
             variablePercentage = BigDecimal.ONE;
         } else if (variablePercentage.compareTo(startPercentage) < 0) {

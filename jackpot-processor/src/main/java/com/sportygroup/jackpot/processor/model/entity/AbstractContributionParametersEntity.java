@@ -5,17 +5,18 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.Accessors;
 
-@Data
+@Getter
+@Setter
 @Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 public class AbstractContributionParametersEntity {
     @Id
     private int id;
 
+    @ToString.Exclude
     @OneToOne
     @JoinColumn(name = "jackpot_id")
     private JackpotEntity jackpotEntity;

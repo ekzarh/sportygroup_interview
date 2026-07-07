@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
+@ToString
 @Entity
 @Table(name = "t_fixed_percentage_contribution_parameters")
 public class FixedPercentageContributionParametersEntity extends AbstractContributionParametersEntity{

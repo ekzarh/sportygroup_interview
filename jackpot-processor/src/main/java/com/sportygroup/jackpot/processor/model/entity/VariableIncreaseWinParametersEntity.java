@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 @EqualsAndHashCode(callSuper = true)
 @NoArgsConstructor
 @AllArgsConstructor
-@Accessors(chain = true)
+@ToString
 @Entity
 @Table(name = "t_variable_increase_win_parameters")
 public class VariableIncreaseWinParametersEntity extends AbstractWinParametersEntity{
