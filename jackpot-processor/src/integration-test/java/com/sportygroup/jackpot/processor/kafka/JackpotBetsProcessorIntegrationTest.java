@@ -19,7 +19,6 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 import static com.sportygroup.jackpot.processor.configuration.AppConfiguration.BETS_TOPIC;
-import static com.sportygroup.jackpot.processor.configuration.AppConfiguration.SAMPLE_TOPIC;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.awaitility.Awaitility.with;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -31,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @EmbeddedKafka(
         brokerProperties = "log.dir=build/${random.uuid}/embedded-kafka",
         partitions = 1,
-        topics = {BETS_TOPIC, SAMPLE_TOPIC})
+        topics = {BETS_TOPIC})
 @SpringJUnitConfig
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class JackpotBetsProcessorIntegrationTest {

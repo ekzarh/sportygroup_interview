@@ -25,7 +25,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.sportygroup.jackpot.api.configuration.AppConfiguration.BETS_TOPIC;
-import static com.sportygroup.jackpot.api.configuration.AppConfiguration.SAMPLE_TOPIC;
 import static com.sportygroup.jackpot.api.controller.JackpotController.BETS_ENDPOINT;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -36,7 +35,7 @@ import static org.junit.jupiter.api.Assertions.*;
 @EmbeddedKafka(
         brokerProperties = "log.dir=build/${random.uuid}/embedded-kafka",
         partitions = 1,
-        topics = {SAMPLE_TOPIC, BETS_TOPIC})
+        topics = {BETS_TOPIC})
 @SpringJUnitConfig
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class JackpotControllerIntegrationTest {

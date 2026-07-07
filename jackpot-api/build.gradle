@@ -15,3 +15,4 @@ bootJar {
         attributes 'Start-Class': 'com.sportygroup.jackpot.api.App'
     }
 }
+

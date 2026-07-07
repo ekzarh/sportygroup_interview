@@ -2,8 +2,5 @@ spring:
   jpa:
     hibernate.ddl-auto: update
     show-sql: true
-  flyway:
-    enabled: true
-    locations: classpath:migration
   profiles:
     active: local

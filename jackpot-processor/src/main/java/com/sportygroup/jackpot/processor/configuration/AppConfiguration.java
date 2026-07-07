@@ -1,7 +1,6 @@
 package com.sportygroup.jackpot.processor.configuration;
 
 import com.sportygroup.jackpot.processor.model.BetEvent;
-import com.sportygroup.jackpot.processor.model.SampleEvent;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
@@ -24,10 +23,8 @@ import java.util.Map;
 @EnableKafka
 @Setter
 @Slf4j
-//@EnableJpaRepositories(basePackages = {"com.sportygroup.jackpot.processor.repository"})
 public class AppConfiguration {
 
-    public static final String SAMPLE_TOPIC = "sample-topic";
     public static final String BETS_TOPIC = "jackpot-bets";
     private final String bootstrapServer;
 
@@ -41,18 +38,7 @@ public class AppConfiguration {
     }
 
     @Bean
-    public ConsumerFactory<String, SampleEvent> consumerFactory() {
-        Map<String, Object> props = new HashMap<>();
-        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServer);
-        props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
-        props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, JsonDeserializer.class);
-        props.put(JsonDeserializer.VALUE_DEFAULT_TYPE, SampleEvent.class.getName());
-
-        return new DefaultKafkaConsumerFactory<>(props);
-    }
-
-    @Bean
-    public ConsumerFactory<String, BetEvent> betEventConsumerFactory() {
+    public ConsumerFactory<String, BetEvent> consumerFactory() {
         Map<String, Object> props = new HashMap<>();
         props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServer);
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class);
@@ -64,17 +50,10 @@ public class AppConfiguration {
     }
 
     @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, SampleEvent> kafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, SampleEvent> factory = new ConcurrentKafkaListenerContainerFactory<>();
+    public ConcurrentKafkaListenerContainerFactory<String, BetEvent> kafkaListenerContainerFactory() {
+        ConcurrentKafkaListenerContainerFactory<String, BetEvent> factory = new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(consumerFactory());
         factory.getContainerProperties().setAckMode(ContainerProperties.AckMode.MANUAL_IMMEDIATE);
-        return factory;
-    }
-
-    @Bean
-    public ConcurrentKafkaListenerContainerFactory<String, BetEvent> betEventKafkaListenerContainerFactory() {
-        ConcurrentKafkaListenerContainerFactory<String, BetEvent> factory = new ConcurrentKafkaListenerContainerFactory<>();
-        factory.setConsumerFactory(betEventConsumerFactory());
         return factory;
     }
 }

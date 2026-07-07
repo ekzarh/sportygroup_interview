@@ -1,7 +1,6 @@
 package com.sportygroup.jackpot.api.configuration;
 
 import com.sportygroup.jackpot.processor.model.BetEvent;
-import com.sportygroup.jackpot.processor.model.SampleEvent;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.serialization.StringSerializer;
@@ -31,21 +30,11 @@ import static org.apache.kafka.clients.producer.ProducerConfig.*;
 @EnableJpaRepositories(basePackages = {"com.sportygroup.jackpot.api.repository"})
 public class AppConfiguration {
 
-    public static final String SAMPLE_TOPIC = "sample-topic";
     public static final String BETS_TOPIC = "jackpot-bets";
     private final String bootstrapServer;
 
     public AppConfiguration(@Value("${kafka.bootstrap-server}") String bootstrapServer) {
         this.bootstrapServer = bootstrapServer;
-    }
-
-    @Bean
-    public KafkaTemplate<String, SampleEvent> sampleProducerKafkaTemplate() {
-        Map<String, Object> properties = properties();
-        ProducerFactory<String, SampleEvent> producerFactory = new DefaultKafkaProducerFactory<>(properties);
-        KafkaTemplate<String, SampleEvent> template = new KafkaTemplate<>(producerFactory);
-        template.setDefaultTopic(SAMPLE_TOPIC);
-        return template;
     }
 
     @Bean
