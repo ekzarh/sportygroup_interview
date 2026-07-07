@@ -7,7 +7,6 @@ dependencies {
 }
 
 bootJar {
-    // mainClassName = 'com.sportygroup.jackpot.processor.ProcessorApp'
     manifest {
         attributes 'Start-Class': 'com.sportygroup.jackpot.processor.ProcessorApp'
     }

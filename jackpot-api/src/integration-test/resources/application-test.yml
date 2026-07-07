@@ -7,3 +7,6 @@ spring:
     username: sa
     password:
     driver-class-name: org.hsqldb.jdbc.JDBCDriver
+  flyway:
+    enabled: true
+    locations: classpath:migration

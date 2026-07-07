@@ -22,7 +22,7 @@ class SampleControllerTest {
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.initMocks(this);
+        MockitoAnnotations.openMocks(this);
         sampleController = new SampleController(sampleProducer, sampleService);
     }
     @Test

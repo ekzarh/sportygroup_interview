@@ -1,5 +1,6 @@
 package com.sportygroup.jackpot.api.controller;
 
+import com.sportygroup.jackpot.processor.model.BetEvent;
 import com.sportygroup.jackpot.processor.model.SampleEvent;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
@@ -17,6 +18,7 @@ import java.time.*;
 import java.util.Map;
 import java.util.UUID;
 
+import static com.sportygroup.jackpot.api.configuration.AppConfiguration.BETS_TOPIC;
 import static com.sportygroup.jackpot.api.configuration.AppConfiguration.SAMPLE_TOPIC;
 import static java.time.Month.JULY;
 
@@ -49,4 +51,16 @@ public class TestContext {
         return sampleEventConsumer;
     }
 
+    @Bean
+    public Consumer<String, BetEvent> testBetEventConsumer(EmbeddedKafkaBroker embeddedKafka) {
+        Map<String, Object> consumerProps =
+                KafkaTestUtils.consumerProps("sample-app" + UUID.randomUUID(), "true", embeddedKafka);
+        consumerProps.put(JsonDeserializer.VALUE_DEFAULT_TYPE,
+                BetEvent.class.getName());
+        ConsumerFactory<String, BetEvent> cf =
+                new DefaultKafkaConsumerFactory<>(consumerProps, new StringDeserializer(), new JsonDeserializer<>());
+        Consumer<String, BetEvent> testBetEventConsumer = cf.createConsumer();
+        embeddedKafka.consumeFromAnEmbeddedTopic(testBetEventConsumer, BETS_TOPIC);
+        return testBetEventConsumer;
+    }
 }

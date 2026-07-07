@@ -1,5 +1,6 @@
 package com.sportygroup.jackpot.api.configuration;
 
+import com.sportygroup.jackpot.processor.model.BetEvent;
 import com.sportygroup.jackpot.processor.model.SampleEvent;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +32,7 @@ import static org.apache.kafka.clients.producer.ProducerConfig.*;
 public class AppConfiguration {
 
     public static final String SAMPLE_TOPIC = "sample-topic";
+    public static final String BETS_TOPIC = "jackpot-bets";
     private final String bootstrapServer;
 
     public AppConfiguration(@Value("${kafka.bootstrap-server}") String bootstrapServer) {
@@ -43,6 +45,15 @@ public class AppConfiguration {
         ProducerFactory<String, SampleEvent> producerFactory = new DefaultKafkaProducerFactory<>(properties);
         KafkaTemplate<String, SampleEvent> template = new KafkaTemplate<>(producerFactory);
         template.setDefaultTopic(SAMPLE_TOPIC);
+        return template;
+    }
+
+    @Bean
+    public KafkaTemplate<String, BetEvent> jackpotBetsKafkaTemplate() {
+        Map<String, Object> properties = properties();
+        ProducerFactory<String, BetEvent> producerFactory = new DefaultKafkaProducerFactory<>(properties);
+        KafkaTemplate<String, BetEvent> template = new KafkaTemplate<>(producerFactory);
+        template.setDefaultTopic(BETS_TOPIC);
         return template;
     }
 

@@ -1,7 +1,6 @@
 package com.sportygroup.jackpot.api.controller;
 
 import com.sportygroup.jackpot.api.model.SampleDto;
-import com.sportygroup.jackpot.api.service.SampleService;
 import com.sportygroup.jackpot.processor.model.SampleEvent;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -23,6 +22,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.sportygroup.jackpot.api.configuration.AppConfiguration.BETS_TOPIC;
 import static com.sportygroup.jackpot.api.configuration.AppConfiguration.SAMPLE_TOPIC;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -33,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @EmbeddedKafka(
         brokerProperties = "log.dir=build/${random.uuid}/embedded-kafka",
         partitions = 1,
-        topics = {SAMPLE_TOPIC})
+        topics = {SAMPLE_TOPIC, BETS_TOPIC})
 @SpringJUnitConfig
 @DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class SampleControllerIntegrationTest {
@@ -44,8 +44,6 @@ public class SampleControllerIntegrationTest {
     private Consumer<String, SampleEvent> testSampleRequestConsumer;
     @Autowired
     private TestRestTemplate testRestTemplate;
-    @Autowired
-    private SampleService sampleService;
 
     @Test
     public void happyPath() {

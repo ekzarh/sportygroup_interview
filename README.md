@@ -22,7 +22,7 @@ java -Dspring.profiles.active=local -jar ./jackpot-api/build/libs/jackpot-api-0.
 
 3. use Postman, cUrl or any other tool to call API
 ```
-curl --header "Content-Type: application/json" --request POST --data @sample_body.json http://localhost:8080/sample
+curl --header "Content-Type: application/json" --request POST --data @bet_body.json http://localhost:8080/bets
 ```
 
 
