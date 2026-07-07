@@ -33,8 +33,12 @@ curl --header "Content-Type: application/json" --request GET http://localhost:80
 
 ## Leftovers
 - check constraints for percentage columns
+- align scales and precisions in tables
 ## Assumptions
 
 
 
 ## Questions
+
+## Notes
+- hit 4 hour mark with this commit
