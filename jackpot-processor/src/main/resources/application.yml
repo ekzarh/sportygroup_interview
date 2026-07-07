@@ -7,4 +7,3 @@ spring:
     locations: classpath:db/migration
   profiles:
     active: local
-    default: local

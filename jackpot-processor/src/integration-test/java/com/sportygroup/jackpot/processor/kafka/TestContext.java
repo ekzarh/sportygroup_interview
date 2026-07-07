@@ -1,5 +1,6 @@
 package com.sportygroup.jackpot.processor.kafka;
 
+import com.sportygroup.jackpot.processor.model.BetEvent;
 import com.sportygroup.jackpot.processor.model.SampleEvent;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,6 +18,7 @@ import java.time.*;
 import java.util.HashMap;
 import java.util.Map;
 
+import static com.sportygroup.jackpot.processor.configuration.AppConfiguration.BETS_TOPIC;
 import static com.sportygroup.jackpot.processor.configuration.AppConfiguration.SAMPLE_TOPIC;
 import static java.lang.Boolean.TRUE;
 import static java.time.Month.JULY;
@@ -45,10 +47,31 @@ public class TestContext {
     public KafkaTemplate<String, SampleEvent> testSampleProducerKafkaTemplate(EmbeddedKafkaBroker embeddedKafka) {
         Map<String, Object> producerProps = KafkaTestUtils.producerProps(embeddedKafka);
         producerProps.putAll(properties());
-        ProducerFactory<String, SampleEvent> pf = new DefaultKafkaProducerFactory<>(producerProps, new StringSerializer(), new JsonSerializer<>());
-        KafkaTemplate<String, SampleEvent> template = new KafkaTemplate<>(pf);
+        KafkaTemplate<String, SampleEvent> template = new KafkaTemplate<>(getSampleEventProducerFactory(embeddedKafka));
         template.setDefaultTopic(SAMPLE_TOPIC);
         return template;
+    }
+
+    @Bean
+    public KafkaTemplate<String, BetEvent> testBetEventProducerKafkaTemplate(EmbeddedKafkaBroker embeddedKafka) {
+        ProducerFactory<String, BetEvent> pf = getBetEventProducerFactory(embeddedKafka);
+        KafkaTemplate<String, BetEvent> template = new KafkaTemplate<>(pf);
+        template.setDefaultTopic(BETS_TOPIC);
+        return template;
+    }
+
+    @Bean
+    public DefaultKafkaProducerFactory<String, SampleEvent> getSampleEventProducerFactory(EmbeddedKafkaBroker embeddedKafka) {
+        Map<String, Object> producerProps = KafkaTestUtils.producerProps(embeddedKafka);
+        producerProps.putAll(properties());
+        return new DefaultKafkaProducerFactory<>(producerProps, new StringSerializer(), new JsonSerializer<>());
+    }
+
+    @Bean
+    public DefaultKafkaProducerFactory<String, BetEvent> getBetEventProducerFactory(EmbeddedKafkaBroker embeddedKafka) {
+        Map<String, Object> producerProps = KafkaTestUtils.producerProps(embeddedKafka);
+        producerProps.putAll(properties());
+        return new DefaultKafkaProducerFactory<>(producerProps, new StringSerializer(), new JsonSerializer<>());
     }
 
     private Map<String, Object> properties() {

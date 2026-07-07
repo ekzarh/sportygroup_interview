@@ -1,7 +1,6 @@
 package com.sportygroup.jackpot.processor.kafka;
 
 import com.sportygroup.jackpot.processor.model.SampleEvent;
-import com.sportygroup.jackpot.processor.model.entity.SampleEntity;
 import com.sportygroup.jackpot.processor.service.SampleService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,10 +21,6 @@ public class SampleProcessor  {
     public void listen(ConsumerRecord<String, SampleEvent> record) {
         log.info("Received record={}", record);
         SampleEvent value = record.value();
-        SampleEntity entity = SampleEntity.builder()
-                .id(value.getId())
-                .name(value.getName())
-                .build();
         sampleService.saveSample(value);
         log.info("Successfully saved record={}", value);
     }

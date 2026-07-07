@@ -33,9 +33,12 @@
     <logger name="org.springframework" level="WARN"/>
     <logger name="org.apache.kafka" level="WARN"/>
     <logger name="io.confluent" level="WARN"/>
+    <logger name="org.springframework.transaction" level="TRACE"/>
+    <logger name="org.springframework.orm" level="TRACE"/>
 
-    <root level="INFO">
+    <root level="WARN">
         <appender-ref ref="CONSOLE"/>
         <appender-ref ref="FILE"/>
     </root>
+
 </configuration>
