@@ -33,8 +33,16 @@ curl --header "Content-Type: application/json" --request GET http://localhost:80
 
 ## Leftovers
 - check constraints for percentage columns
-## Assumptions
+- align scales and precisions in tables
+## Assumptions and Questions
+1.  How many jackpots and bets-per-jackpot are expected to be handled by service in hypothetical business case ? Assumed: dozens-hundreds of jackpots and hundreds-thousands of bets per jackpot
+2.  Bet Id is managed externally and known by api consumer before call. Assumed: yes because it is needed for winning endpoint and managing it in service would imply tradeoff between solution quality and scope increase with things not explicitly required.
+3.  Biggest question:
+    Does hypothetical business case require capability to evaluate winning bets after extended amount of time passed after their placement?
+    Underlying technical question is: does service need to evaluate each bet in question  specifically at the moment when 2nd endpoint is being called?
+    And the reason behind this question is that with 2 endpoints as described, the chance of each bet winning according to specified configuration would be heavily influenced by API client and whether it calls each participating bet and in correct order.
 
+My assumption is that( unless there is some specific developer skill to be verified by implementing bet winning the way it's described) it would be better to evaluate that bet wins jackpot the moment when corresponding event is consumed by Kafka consumer. This way solution would better achieve quality attributes of real-life software: loose coupling, high cohestion, reliability, fault-tolerance etc.
 
-
-## Questions
+## Notes
+- hit 4 hour mark with this commit
