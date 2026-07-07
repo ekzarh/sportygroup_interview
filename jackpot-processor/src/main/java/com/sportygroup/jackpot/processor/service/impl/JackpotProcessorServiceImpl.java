@@ -21,6 +21,7 @@ import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
 import java.security.SecureRandom;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -38,28 +39,33 @@ public class JackpotProcessorServiceImpl implements JackpotProcessorService {
 
     @Override
     public void processBetEvent(BetEvent betEvent) {
-        JackpotEntity jackpotEntity = jackpotRepository.findById(betEvent.getJackpotId()).orElseThrow();
-        BigDecimal contributionAmount = calculateContributionAmount(jackpotEntity, betEvent);
-        log.info("Jackpot contribution, jackpotId={}, currentPool={}, contributionAmount={}"
-                , jackpotEntity.getJackpotId(), jackpotEntity.getCurrentPool(), contributionAmount);
+        Optional<JackpotEntity> jackpotEntityOptional = jackpotRepository.findById(betEvent.getJackpotId());
+        if (jackpotEntityOptional.isPresent()) {
+            JackpotEntity jackpotEntity = jackpotEntityOptional.get();
+            BigDecimal contributionAmount = calculateContributionAmount(jackpotEntity, betEvent);
+            log.info("Jackpot contribution, jackpotId={}, currentPool={}, contributionAmount={}"
+                    , jackpotEntity.getJackpotId(), jackpotEntity.getCurrentPool(), contributionAmount);
 
-        jackpotEntity.setCurrentPool(jackpotEntity.getCurrentPool().add(contributionAmount));
-        if (getFixedPercentageWin(jackpotEntity, betEvent)) {
-            log.info("Bet wins Jackpot! jackpotId={}, betId={}, jackpotAmount={}"
-                    , jackpotEntity.getJackpotId(), betEvent.getBetId(), jackpotEntity.getCurrentPool());
+            jackpotEntity.setCurrentPool(jackpotEntity.getCurrentPool().add(contributionAmount));
+            if (getFixedPercentageWin(jackpotEntity, betEvent)) {
+                log.info("Bet wins Jackpot! jackpotId={}, betId={}, jackpotAmount={}"
+                        , jackpotEntity.getJackpotId(), betEvent.getBetId(), jackpotEntity.getCurrentPool());
 
-            JackpotRewardEntity rewardEntity = JackpotRewardEntity.builder()
-                    .betId(betEvent.getBetId())
-                    .userId(betEvent.getUserId())
-                    .jackpot(jackpotEntity)
-                    //TODO check if copy needed
-                    .rewardAmount(new BigDecimal(jackpotEntity.getCurrentPool().toString()))
-                    .build();
+                JackpotRewardEntity rewardEntity = JackpotRewardEntity.builder()
+                        .betId(betEvent.getBetId())
+                        .userId(betEvent.getUserId())
+                        .jackpot(jackpotEntity)
+                        //TODO check if copy needed
+                        .rewardAmount(new BigDecimal(jackpotEntity.getCurrentPool().toString()))
+                        .build();
 
-            jackpotEntity.setCurrentPool(jackpotEntity.getInitialPool());
-            jackpotRewardRepository.save(rewardEntity);
+                jackpotEntity.setCurrentPool(jackpotEntity.getInitialPool());
+                jackpotRewardRepository.save(rewardEntity);
+            }
+            jackpotRepository.save(jackpotEntity);
+        } else {
+            log.error("JackpotEntity not found by jackpotId={}", betEvent.getJackpotId());
         }
-        jackpotRepository.save(jackpotEntity);
     }
 
     private BigDecimal calculateContributionAmount(JackpotEntity jackpotEntity, BetEvent betEvent) {
