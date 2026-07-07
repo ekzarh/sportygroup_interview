@@ -29,4 +29,7 @@ public class JackpotEntity {
 
     @OneToOne(mappedBy="jackpotEntity")
     private AbstractContributionParametersEntity contributionParameters;
+
+    @OneToOne(mappedBy="jackpotEntity")
+    private AbstractWinParametersEntity winParameters;
 }
