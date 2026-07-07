@@ -2,8 +2,10 @@ package com.sportygroup.jackpot.processor.service.impl;
 
 import com.sportygroup.jackpot.processor.model.BetEvent;
 import com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType;
+import com.sportygroup.jackpot.processor.model.entity.JackpotContributionEntity;
 import com.sportygroup.jackpot.processor.model.entity.JackpotEntity;
 import com.sportygroup.jackpot.processor.model.entity.JackpotRewardEntity;
+import com.sportygroup.jackpot.processor.repository.JackpotContributionRepository;
 import com.sportygroup.jackpot.processor.repository.JackpotRepository;
 import com.sportygroup.jackpot.processor.repository.JackpotRewardRepository;
 import com.sportygroup.jackpot.processor.service.JackpotProcessorService;
@@ -35,6 +37,7 @@ public class JackpotProcessorServiceImpl implements JackpotProcessorService {
     public static final MathContext MC = new MathContext(2, RoundingMode.HALF_EVEN);
     private final JackpotRepository jackpotRepository;
     private final JackpotRewardRepository jackpotRewardRepository;
+    private final JackpotContributionRepository jackpotContributionRepository;
     private final RandomService randomService;
 
     @Override
@@ -47,6 +50,15 @@ public class JackpotProcessorServiceImpl implements JackpotProcessorService {
                     , jackpotEntity.getJackpotId(), jackpotEntity.getCurrentPool(), contributionAmount);
 
             jackpotEntity.setCurrentPool(jackpotEntity.getCurrentPool().add(contributionAmount));
+            JackpotContributionEntity contributionEntity = JackpotContributionEntity.builder()
+                    .betId(betEvent.getBetId())
+                    .jackpot(jackpotEntity)
+                    .userId(betEvent.getUserId())
+                    .stakeAmount(betEvent.getBetAmount())
+                    .contributionAmount(contributionAmount)
+                    .currentJackpotAmount(jackpotEntity.getCurrentPool())
+                    .build();
+            jackpotContributionRepository.save(contributionEntity);
             if (getFixedPercentageWin(jackpotEntity, betEvent)) {
                 log.info("Bet wins Jackpot! jackpotId={}, betId={}, jackpotAmount={}"
                         , jackpotEntity.getJackpotId(), betEvent.getBetId(), jackpotEntity.getCurrentPool());
