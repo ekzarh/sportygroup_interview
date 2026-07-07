@@ -1,29 +1,26 @@
-# README #
+# System requirements
+- Java 21 or compatible
+- Docker
+- Sufficient storage and memory for 2 Docker images
+- Free ports 9092, 5432
 
-This README would normally document whatever steps are necessary to get your application up and running.
+# Start guide
+1. Run in terminal
+```
+docker pull apache/kafka:3.7.0
+docker run -p 9092:9092 -d --name broker apache/kafka:3.7.0
+docker pull postgres:11.10
+docker run -p 5432:5432 --name postgres_local -e POSTGRES_PASSWORD="MySample1$ecretPwd." -e POSTGRES_USER=sampleuser -e POSTGRES_DB=sample_db -d postgres:11.10
 
-### What is this repository for? ###
+gradlew build
+java -Dspring.profiles.active=local -jar ./jackpot-processor/build/libs/jackpot-processor-0.0.1-boot.jar
+```
+2. open another terminal
+```
+java -Dspring.profiles.active=local -jar ./jackpot-api/build/libs/jackpot-api-0.0.1-boot.jar
+```
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
-
-### How do I get set up? ###
-
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
-
-### Contribution guidelines ###
-
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+3. use Postman, cUrl or any other tool to call API
+```
+curl --header "Content-Type: application/json" --request POST --data @sample_body.json http://localhost:8080/sample
+```

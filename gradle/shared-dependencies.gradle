@@ -1,0 +1,66 @@
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-starter-parent:${springBootVersion}"
+        mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
+    }
+}
+
+dependencies {
+    implementation 'org.slf4j:slf4j-api:2.0.15'
+    implementation 'ch.qos.logback:logback-classic:1.4.14'
+    implementation 'ch.qos.logback:logback-core:1.4.14'
+
+
+    implementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    implementation "org.springframework.boot:spring-boot-starter-cache"
+    implementation "org.springframework.kafka:spring-kafka"
+    implementation "org.apache.kafka:kafka-clients"
+    implementation "org.springframework.retry:spring-retry"
+
+    implementation "com.fasterxml.jackson.core:jackson-core"
+    implementation "org.flywaydb:flyway-core"
+
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    runtimeOnly "org.postgresql:postgresql:$postgreSqlVersion"
+
+
+
+    testImplementation "org.assertj:assertj-core:${assertjVersion}"
+    testImplementation "org.awaitility:awaitility:${awaitilityVersion}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.7.1'
+    testImplementation "org.junit.jupiter:junit-jupiter-engine"
+    testImplementation "org.junit.jupiter:junit-jupiter-params"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    //  testImplementation "org.mockito:mockito-inline:${mockitoVersion}"
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.7.2'
+    testImplementation "org.junit.jupiter:junit-jupiter-api:$junitVersion"
+    testImplementation "org.junit.jupiter:junit-jupiter-engine:$junitVersion"
+    testImplementation "org.junit.vintage:junit-vintage-engine:$junitVersion"
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude group: "com.vaadin.external.google", module: "android-json"
+    }
+
+    testCompileOnly "org.projectlombok:lombok:$lombokVersion"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombokVersion"
+
+    integrationTestImplementation "org.awaitility:awaitility:${awaitilityVersion}"
+    integrationTestImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    integrationTestImplementation "org.mockito:mockito-inline:${mockitoVersion}"
+    integrationTestImplementation "com.fasterxml.jackson.core:jackson-core"
+    integrationTestImplementation "org.springframework:spring-aspects:${springAspectsVersion}"
+    integrationTestImplementation 'org.springframework.retry:spring-retry'
+    integrationTestImplementation "org.springframework.boot:spring-boot-starter-data-jpa"
+    integrationTestImplementation("org.springframework.kafka:spring-kafka-test:${springKafkaVersion}")
+    integrationTestImplementation("org.springframework.kafka:spring-kafka:${springKafkaVersion}")
+    integrationTestImplementation('org.springframework.boot:spring-boot-starter-test') {
+        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
+    }
+
+    integrationTestImplementation "org.flywaydb:flyway-core"
+    integrationTestRuntimeOnly "org.hsqldb:hsqldb"
+    integrationTestCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+    integrationTestAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+}

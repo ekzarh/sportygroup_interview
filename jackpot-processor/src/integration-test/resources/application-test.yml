@@ -1,0 +1,30 @@
+application:
+  environment: test
+  instance.name: test-instance
+
+amazon:
+  region: us-west-2
+  dynamodb:
+    region: us-west-2
+    endpoint: 'http://127.0.0.1'
+    port: ':45447'
+
+kafka:
+  bootstrap-server: ${spring.embedded.kafka.brokers}
+  concurrency: 1
+
+spring:
+  datasource:
+    url: "jdbc:hsqldb:mem:testdb"
+    username: sa
+    password:
+    driver-class-name: org.hsqldb.jdbc.JDBCDriver
+    hikari:
+      auto-commit: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: ['classpath:db/migration', 'classpath:test/resources/db/migration']

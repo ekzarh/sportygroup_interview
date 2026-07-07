@@ -1,0 +1,60 @@
+buildscript {
+    repositories {
+        maven { url 'https://plugins.gradle.org/m2/' }
+        maven { url 'https://packages.confluent.io/maven/' }
+        mavenLocal()
+        mavenCentral()
+    }
+
+    ext {
+    }
+
+    dependencies {
+    }
+}
+
+
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+    id 'org.springframework.boot' version '3.1.4'
+}
+
+
+
+allprojects {
+    group = 'com.sportygroup.interview'
+    version = '0.0.1'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    repositories {
+        maven { url 'https://plugins.gradle.org/m2/' }
+        mavenLocal()
+        mavenCentral()
+    }
+}
+
+bootJar {
+    enabled = false
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+    apply plugin: 'org.springframework.boot'
+
+    jar {
+        enabled = true
+    }
+
+    bootJar {
+        enabled = true
+        archiveClassifier = 'boot'
+    }
+}
+

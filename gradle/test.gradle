@@ -1,0 +1,34 @@
+tasks.withType(Test) {
+    useJUnitPlatform()
+}
+
+configurations {
+    integrationTestCompile.extendsFrom testCompile
+    integrationTestRuntime.extendsFrom testRuntime
+}
+
+sourceSets {
+    integrationTest {
+        java {
+            compileClasspath += main.output + test.output
+            runtimeClasspath += main.output + test.output
+            srcDir file('src/integration-test/java')
+        }
+        resources {
+            srcDir file('src/integration-test/resources')
+        }
+    }
+}
+
+tasks.register('integrationTest', Test) {
+    group "verification"
+    testClassesDirs = sourceSets.integrationTest.output.classesDirs
+    classpath = sourceSets.integrationTest.runtimeClasspath
+}
+
+integrationTest.doFirst {
+    systemProperty "java.library.path", 'build/libs'
+}
+
+check.dependsOn integrationTest
+integrationTest.mustRunAfter test

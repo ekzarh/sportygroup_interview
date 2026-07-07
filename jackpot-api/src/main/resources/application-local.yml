@@ -1,0 +1,9 @@
+kafka:
+  bootstrap-server: localhost:9092
+
+spring:
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/sample_db"
+    username: sampleuser
+    password: "MySample1$ecretPwd."
+    driver-class-name: org.postgresql.Driver

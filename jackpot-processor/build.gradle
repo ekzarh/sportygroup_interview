@@ -1,0 +1,14 @@
+apply from: "$rootDir/gradle/test.gradle"
+apply from: "$rootDir/gradle/shared-dependencies.gradle"
+
+dependencies {
+    integrationTestImplementation("org.springframework.boot:spring-boot-starter-actuator")
+    integrationTestImplementation("org.springframework.boot:spring-boot-starter-web")
+}
+
+bootJar {
+    // mainClassName = 'com.sportygroup.jackpot.processor.ProcessorApp'
+    manifest {
+        attributes 'Start-Class': 'com.sportygroup.jackpot.processor.ProcessorApp'
+    }
+}

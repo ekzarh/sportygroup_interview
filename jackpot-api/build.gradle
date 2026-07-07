@@ -1,0 +1,18 @@
+apply from: "$rootDir/gradle/test.gradle"
+apply from: "$rootDir/gradle/shared-dependencies.gradle"
+
+dependencies {
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation project(':jackpot-processor')
+
+    integrationTestImplementation("org.springframework.boot:spring-boot-starter-actuator")
+    integrationTestImplementation("org.springframework.boot:spring-boot-starter-web")
+    integrationTestImplementation project(':jackpot-processor')
+}
+
+bootJar {
+    // mainClassName = 'com.sportygroup.jackpot.api.App'
+    manifest {
+        attributes 'Start-Class': 'com.sportygroup.jackpot.api.App'
+    }
+}
