@@ -23,13 +23,16 @@ java -Dspring.profiles.active=local -jar ./jackpot-api/build/libs/jackpot-api-0.
 3. use Postman, cUrl or any other tool to call API
 ```
 curl --header "Content-Type: application/json" --request POST --data @bet_body.json http://localhost:8080/bets
+curl --header "Content-Type: application/json" --request GET http://localhost:8080/bets/10101000
 ```
 
 
 ## Decisions
 - Using HTTP 200 and win boolean flag for reward endpoint instead of 404. Calling for non-winning bet is a very much likely usage scenario. It is better for observability (error metric) and performance (raising an exception). Also, technically, some initial pool, contribution and win percentage combinations it is possible to have a case of winning bet with zero reward amount, proper handling of which is beyond 90 min estimate.
 - Used hardcoded ids instead of sequences to save time on adding and testing them together with flyway migration
-- 
+
+## Leftovers
+- check constraints for percentage columns
 ## Assumptions
 
 

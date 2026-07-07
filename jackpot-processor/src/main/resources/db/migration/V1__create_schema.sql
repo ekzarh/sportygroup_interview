@@ -2,18 +2,37 @@
 CREATE TABLE T_JACKPOT
 (
     id           BIGINT PRIMARY KEY,
-    initial_pool DECIMAL(16, 2),
-    current_pool DECIMAL(16, 2)
+    initial_pool DECIMAL(16, 2) NOT NULL,
+    current_pool DECIMAL(16, 2) NOT NULL
 );
 
 CREATE TABLE T_JACKPOT_REWARD
 (
     id            BIGINT PRIMARY KEY,
-    user_id       BIGINT,
-    jackpot_id    BIGINT,
-    reward_amount DECIMAL(16, 2),
-    created_at TIMESTAMP WITH TIME ZONE,
+    user_id       BIGINT NOT NULL,
+    jackpot_id    BIGINT NOT NULL,
+    reward_amount DECIMAL(16, 2) NOT NULL,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
     CONSTRAINT fk_jackpot_reward_jackpot
         FOREIGN KEY (jackpot_id)
             REFERENCES T_JACKPOT (id)
+);
+
+CREATE TABLE t_fixed_percentage_contribution_parameters
+(
+    id            BIGINT PRIMARY KEY,
+    jackpot_id    BIGINT NOT NULL,
+    strategy_type VARCHAR(20) NOT NULL,
+    fixed_percentage DECIMAL(4, 3) NOT NULL
+);
+
+CREATE TABLE t_variable_decrease_contribution_parameters
+(
+    id            BIGINT PRIMARY KEY,
+    jackpot_id    BIGINT NOT NULL,
+    strategy_type VARCHAR(20) NOT NULL,
+    start_percentage DECIMAL(4, 3) NOT NULL,
+    decrease_step DECIMAL(4, 3) NOT NULL,
+    step_amount DECIMAL(16, 2) NOT NULL,
+    min_percentage DECIMAL(4, 3) NOT NULL
 );

@@ -23,6 +23,7 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.awaitility.Awaitility.with;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @SpringBootTest(classes = TestContext.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"spring.main.allow-bean-definition-overriding=true"})
@@ -32,7 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         partitions = 1,
         topics = {BETS_TOPIC})
 @SpringJUnitConfig
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+//@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class JackpotBetsProcessorIntegrationTest {
 
     @Autowired
@@ -52,6 +53,52 @@ public class JackpotBetsProcessorIntegrationTest {
         testBetEventKafkaTemplate.sendDefault(String.valueOf(event.getBetId()), event);
         BigDecimal currentPool = BigDecimal.valueOf(50025L, 2);
         BigDecimal expectedLosePool = BigDecimal.valueOf(54525L, 2);
+        ConditionFactory conditionFactory = with()
+                .atMost(30000, MILLISECONDS)
+                .pollInterval(500, MILLISECONDS);
+        conditionFactory.await().until(() -> currentPool.compareTo(jackpotRepository.findById(jackpotId).get().getCurrentPool()) != 0);
+
+        JackpotEntity jackpotEntity = jackpotRepository.findById(jackpotId).get();
+        Optional<JackpotRewardEntity> jackpotRewardEntity = jackpotRewardRepository.findById(betId);
+        if (jackpotRewardEntity.isPresent()) {
+            assertEquals(jackpotEntity.getInitialPool(), jackpotEntity.getCurrentPool());
+            assertEquals(expectedLosePool, jackpotRewardEntity.get().getRewardAmount());
+        } else {
+            assertEquals(expectedLosePool, jackpotEntity.getCurrentPool());
+        }
+    }
+
+    @Test
+    public void fixedPercentageHappyPath() {
+        long betId = 20112000L;
+        long jackpotId = 20110000;
+        BetEvent event = new BetEvent(betId, 20101050L, jackpotId, BigDecimal.valueOf(10000, 2));
+        testBetEventKafkaTemplate.sendDefault(String.valueOf(event.getBetId()), event);
+        BigDecimal currentPool = BigDecimal.valueOf(50030L, 2);
+        BigDecimal expectedLosePool = BigDecimal.valueOf(53030L, 2);
+        ConditionFactory conditionFactory = with()
+                .atMost(30000, MILLISECONDS)
+                .pollInterval(500, MILLISECONDS);
+        conditionFactory.await().until(() -> currentPool.compareTo(jackpotRepository.findById(jackpotId).get().getCurrentPool()) != 0);
+
+        JackpotEntity jackpotEntity = jackpotRepository.findById(jackpotId).get();
+        Optional<JackpotRewardEntity> jackpotRewardEntity = jackpotRewardRepository.findById(betId);
+        if (jackpotRewardEntity.isPresent()) {
+            assertEquals(jackpotEntity.getInitialPool(), jackpotEntity.getCurrentPool());
+            assertEquals(expectedLosePool, jackpotRewardEntity.get().getRewardAmount());
+        } else {
+            assertEquals(expectedLosePool, jackpotEntity.getCurrentPool());
+        }
+    }
+
+    @Test
+    public void variablePercentageHappyPath() {
+        long betId = 20122000L;
+        long jackpotId = 20120000;
+        BetEvent event = new BetEvent(betId, 20121050L, jackpotId, BigDecimal.valueOf(10000, 2));
+        testBetEventKafkaTemplate.sendDefault(String.valueOf(event.getBetId()), event);
+        BigDecimal currentPool = BigDecimal.valueOf(20000L, 2);
+        BigDecimal expectedLosePool = BigDecimal.valueOf(27000L, 2);
         ConditionFactory conditionFactory = with()
                 .atMost(30000, MILLISECONDS)
                 .pollInterval(500, MILLISECONDS);
