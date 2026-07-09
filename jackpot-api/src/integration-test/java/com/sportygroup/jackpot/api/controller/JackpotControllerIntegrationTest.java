@@ -57,7 +57,7 @@ public class JackpotControllerIntegrationTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertEquals(1, events.size());
-        BetEvent betEvent = events.get(0);
+        BetEvent betEvent = events.getFirst();
         assertEquals(request.jackpotId(), betEvent.getJackpotId());
         assertEquals(request.betAmount(), betEvent.getBetAmount());
     }
@@ -68,6 +68,7 @@ public class JackpotControllerIntegrationTest {
 
         assertEquals(HttpStatus.OK, response.getStatusCode());
         JackpotRewardRecord jackpotRewardRecord = response.getBody();
+        assertNotNull(jackpotRewardRecord);
         assertEquals(10100000L, jackpotRewardRecord.jackpotId());
         assertEquals(BigDecimal.valueOf(40020, 2), jackpotRewardRecord.rewardAmount());
         assertTrue(jackpotRewardRecord.isWin());

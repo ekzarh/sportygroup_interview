@@ -30,6 +30,7 @@ public class TestContext {
     @Value("${kafka.bootstrap-server}")
     private String bootstrapServer;
 
+    @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
     @Bean
     public KafkaTemplate<String, BetEvent> testBetEventProducerKafkaTemplate(EmbeddedKafkaBroker embeddedKafka) {
         Map<String, Object> producerProps = KafkaTestUtils.producerProps(embeddedKafka);
