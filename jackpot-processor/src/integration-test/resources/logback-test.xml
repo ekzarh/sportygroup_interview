@@ -4,7 +4,7 @@
     <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
             <pattern>
-                %date{"yyyy-MM-dd'T'HH:mm:ss,SSSXXX", UTC} %-5level [%thread]  %logger{36} - %msg %ex %n
+                %date{"yyyy-MM-dd'T'HH:mm:ss,SSSXXX", UTC} %-5level [%thread] %logger{36} - %msg %ex %n
             </pattern>
             <charset>utf8</charset>
         </encoder>
@@ -23,7 +23,8 @@
 
         <encoder>
             <pattern>
-                %date{"yyyy-MM-dd'T'HH:mm:ss,SSSXXX", UTC} %-5level [%thread] hostName=${hostname} %logger{36} - %msg %ex %n
+                %date{"yyyy-MM-dd'T'HH:mm:ss,SSSXXX", UTC} %-5level [%thread] hostName=${hostname} %logger{36} - %msg
+                %ex %n
             </pattern>
         </encoder>
     </appender>

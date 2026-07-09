@@ -12,7 +12,7 @@ CREATE TABLE T_JACKPOT_REWARD
     user_id       BIGINT,
     jackpot_id    BIGINT,
     reward_amount DECIMAL(16, 2),
-    created_at TIMESTAMP WITH TIME ZONE,
+    created_at    TIMESTAMP WITH TIME ZONE,
     CONSTRAINT fk_jackpot_reward_jackpot
         FOREIGN KEY (jackpot_id)
             REFERENCES T_JACKPOT (id)

@@ -1,41 +1,53 @@
 package com.sportygroup.jackpot.processor.service.impl;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.entity.JackpotRewardEntity;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
+import com.sportygroup.jackpot.common.repository.JackpotRewardRepository;
 import com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType;
 import com.sportygroup.jackpot.processor.model.JackpotWinStrategyType;
 import com.sportygroup.jackpot.processor.model.entity.JackpotContributionEntity;
 import com.sportygroup.jackpot.processor.model.entity.JackpotEntity;
-import com.sportygroup.jackpot.processor.model.entity.JackpotRewardEntity;
 import com.sportygroup.jackpot.processor.repository.JackpotContributionRepository;
 import com.sportygroup.jackpot.processor.repository.JackpotRepository;
-import com.sportygroup.jackpot.processor.repository.JackpotRewardRepository;
 import com.sportygroup.jackpot.processor.service.JackpotProcessorService;
 import com.sportygroup.jackpot.processor.service.RandomService;
-import com.sportygroup.jackpot.processor.strategy.ContributionStrategy;
-import com.sportygroup.jackpot.processor.strategy.WinStrategy;
-import lombok.RequiredArgsConstructor;
+import com.sportygroup.jackpot.processor.strategy.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.util.Map;
 import java.util.Optional;
+
+import static com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType.FIXED_PERCENTAGE;
+import static com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType.VARIABLE_DECREASE;
 
 @Service
 //using jackpotId as Kafka topic key ensures that all bets related to one Jackpot are processed one by one.
 // So the only reason for transaction is to  correct processing in case of instance crash between updating jackpot amount and rewards
 @Transactional(isolation = Isolation.READ_COMMITTED, propagation = Propagation.REQUIRES_NEW)
-@RequiredArgsConstructor
 @Slf4j
 public class JackpotProcessorServiceImpl implements JackpotProcessorService {
 
     private final JackpotRepository jackpotRepository;
     private final JackpotRewardRepository jackpotRewardRepository;
     private final JackpotContributionRepository jackpotContributionRepository;
-    private final RandomService randomService;
+    private final Map<JackpotContributionStrategyType, ContributionStrategy> contributionStrategies;
+    private final Map<JackpotWinStrategyType, WinStrategy> winStrategies;
+
+    public JackpotProcessorServiceImpl(JackpotRepository jackpotRepository, JackpotRewardRepository jackpotRewardRepository, JackpotContributionRepository jackpotContributionRepository, RandomService randomService) {
+        this.jackpotRepository = jackpotRepository;
+        this.jackpotRewardRepository = jackpotRewardRepository;
+        this.jackpotContributionRepository = jackpotContributionRepository;
+        this.contributionStrategies = Map.of(FIXED_PERCENTAGE, new FixedPercentageJackpotContributionStrategy(),
+                VARIABLE_DECREASE, new DecreasePercentageJackpotContributionStrategy()
+        );
+        this.winStrategies = Map.of(JackpotWinStrategyType.FIXED_WIN, new FixedPercentageJackpotWinStrategy(randomService),
+                JackpotWinStrategyType.VARIABLE_INCREASE_WIN, new IncreasePercentageJackpotWinStrategy(randomService));
+    }
 
     @Override
     public void processBetEvent(BetEvent betEvent) {
@@ -68,9 +80,8 @@ public class JackpotProcessorServiceImpl implements JackpotProcessorService {
         return JackpotRewardEntity.builder()
                 .betId(betEvent.getBetId())
                 .userId(betEvent.getUserId())
-                .jackpot(jackpotEntity)
-                //TODO check if copy needed
-                .rewardAmount(new BigDecimal(jackpotEntity.getCurrentPool().toString()))
+                .jackpotId(jackpotEntity.getJackpotId())
+                .rewardAmount(jackpotEntity.getCurrentPool())
                 .build();
     }
 
@@ -87,27 +98,13 @@ public class JackpotProcessorServiceImpl implements JackpotProcessorService {
 
     private BigDecimal calculateContributionAmount(JackpotEntity jackpotEntity, BetEvent betEvent) {
         JackpotContributionStrategyType strategyType = jackpotEntity.getContributionParameters().getContributionStrategyType();
-        try {
-            ContributionStrategy contributionStrategy = strategyType
-                    .getContributionStrategyClass()
-                    .getConstructor(JackpotEntity.class, BigDecimal.class).newInstance(jackpotEntity, betEvent.getBetAmount());
-            return contributionStrategy.getContributionAmount();
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                 NoSuchMethodException e) {
-            throw new RuntimeException("Unable to instantiate contribution strategy", e);
-        }
+        ContributionStrategy contributionStrategy = contributionStrategies.get(strategyType);
+        return contributionStrategy.getContributionAmount(jackpotEntity, betEvent.getBetAmount());
     }
 
     public boolean doesBetWin(JackpotEntity jackpotEntity) {
         JackpotWinStrategyType strategyType = jackpotEntity.getWinParameters().getWinStrategyType();
-        try {
-            WinStrategy contributionStrategy = strategyType
-                    .getContributionStrategyClass()
-                    .getConstructor(JackpotEntity.class, RandomService.class).newInstance(jackpotEntity, randomService);
-            return contributionStrategy.isWinningBet();
-        } catch (InstantiationException | IllegalAccessException | InvocationTargetException |
-                 NoSuchMethodException e) {
-            throw new RuntimeException("Unable to instantiate strategy", e);
-        }
+        WinStrategy contributionStrategy = winStrategies.get(strategyType);
+        return contributionStrategy.isWinningBet(jackpotEntity);
     }
 }

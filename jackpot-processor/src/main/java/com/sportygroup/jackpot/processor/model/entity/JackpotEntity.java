@@ -2,7 +2,6 @@ package com.sportygroup.jackpot.processor.model.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import lombok.experimental.Accessors;
 
 import java.math.BigDecimal;
 
@@ -16,7 +15,7 @@ import java.math.BigDecimal;
 @Table(name = "t_jackpot")
 public class JackpotEntity {
     @Id
-    @Column(name="id")
+    @Column(name = "id")
     private Long jackpotId;
 
     @Column
@@ -25,9 +24,9 @@ public class JackpotEntity {
     @Column
     private BigDecimal currentPool;
 
-    @OneToOne(mappedBy="jackpotEntity")
+    @OneToOne(mappedBy = "jackpotEntity")
     private AbstractContributionParametersEntity contributionParameters;
 
-    @OneToOne(mappedBy="jackpotEntity")
+    @OneToOne(mappedBy = "jackpotEntity")
     private AbstractWinParametersEntity winParameters;
 }

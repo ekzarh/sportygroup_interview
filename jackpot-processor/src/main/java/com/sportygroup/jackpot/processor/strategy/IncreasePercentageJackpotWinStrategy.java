@@ -12,16 +12,14 @@ import static com.sportygroup.jackpot.processor.service.RandomService.MILLION;
 
 @Slf4j
 public class IncreasePercentageJackpotWinStrategy implements WinStrategy {
-    private final JackpotEntity jackpotEntity;
     private final RandomService randomService;
 
-    public IncreasePercentageJackpotWinStrategy(JackpotEntity jackpotEntity, RandomService randomService) {
-        this.jackpotEntity = jackpotEntity;
+    public IncreasePercentageJackpotWinStrategy(RandomService randomService) {
         this.randomService = randomService;
     }
 
     @Override
-    public boolean isWinningBet() {
+    public boolean isWinningBet(JackpotEntity jackpotEntity) {
         VariableIncreaseWinParametersEntity contributionParameters =
                 (VariableIncreaseWinParametersEntity) jackpotEntity.getWinParameters();
 

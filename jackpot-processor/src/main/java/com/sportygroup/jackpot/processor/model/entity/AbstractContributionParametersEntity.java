@@ -2,12 +2,12 @@ package com.sportygroup.jackpot.processor.model.entity;
 
 import com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType;
 import jakarta.persistence.*;
-import lombok.*;
-import lombok.experimental.Accessors;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Getter
-@Setter
-@Builder(toBuilder = true)
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
@@ -21,7 +21,7 @@ public class AbstractContributionParametersEntity {
     @JoinColumn(name = "jackpot_id")
     private JackpotEntity jackpotEntity;
 
-    @Column(name="strategy_type")
+    @Column(name = "strategy_type")
     @Enumerated(EnumType.STRING)
     private JackpotContributionStrategyType contributionStrategyType;
 }

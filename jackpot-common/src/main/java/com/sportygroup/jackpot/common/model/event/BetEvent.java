@@ -1,4 +1,4 @@
-package com.sportygroup.jackpot.processor.model;
+package com.sportygroup.jackpot.common.model.event;
 
 import lombok.*;
 

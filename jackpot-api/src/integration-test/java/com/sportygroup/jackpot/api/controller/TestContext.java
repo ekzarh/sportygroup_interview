@@ -1,9 +1,8 @@
 package com.sportygroup.jackpot.api.controller;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.kafka.core.ConsumerFactory;

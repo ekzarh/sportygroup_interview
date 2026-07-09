@@ -1,10 +1,8 @@
 package com.sportygroup.jackpot.processor.model.entity;
 
-import com.sportygroup.jackpot.processor.model.JackpotContributionStrategyType;
 import com.sportygroup.jackpot.processor.model.JackpotWinStrategyType;
 import jakarta.persistence.*;
 import lombok.*;
-import lombok.experimental.Accessors;
 
 @Getter
 @Setter
@@ -22,7 +20,7 @@ public class AbstractWinParametersEntity {
     @JoinColumn(name = "jackpot_id")
     private JackpotEntity jackpotEntity;
 
-    @Column(name="strategy_type")
+    @Column(name = "strategy_type")
     @Enumerated(EnumType.STRING)
     private JackpotWinStrategyType winStrategyType;
 }

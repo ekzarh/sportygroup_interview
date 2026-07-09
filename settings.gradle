@@ -10,3 +10,4 @@ rootProject.name = 'sportygroup-interview'
 
 include 'jackpot-api'
 include 'jackpot-processor'
+include 'jackpot-common'

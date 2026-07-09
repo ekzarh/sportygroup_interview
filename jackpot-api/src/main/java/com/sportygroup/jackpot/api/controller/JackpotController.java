@@ -1,8 +1,8 @@
 package com.sportygroup.jackpot.api.controller;
 
-import com.sportygroup.jackpot.api.model.BetRecord;
 import com.sportygroup.jackpot.api.model.JackpotRewardRecord;
 import com.sportygroup.jackpot.api.service.JackpotService;
+import com.sportygroup.jackpot.common.model.BetRecord;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -18,6 +18,7 @@ public class JackpotController {
     public static final String BETS_ENDPOINT = "/bets";
 
     private final JackpotService jackpotService;
+
     @PostMapping
     public ResponseEntity<String> postBet(@RequestBody BetRecord bet) {
         log.info("Received bet={}", bet);

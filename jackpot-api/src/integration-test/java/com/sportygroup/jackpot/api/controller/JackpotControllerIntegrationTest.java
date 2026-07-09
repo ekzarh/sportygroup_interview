@@ -1,8 +1,8 @@
 package com.sportygroup.jackpot.api.controller;
 
-import com.sportygroup.jackpot.api.model.BetRecord;
 import com.sportygroup.jackpot.api.model.JackpotRewardRecord;
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.BetRecord;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;

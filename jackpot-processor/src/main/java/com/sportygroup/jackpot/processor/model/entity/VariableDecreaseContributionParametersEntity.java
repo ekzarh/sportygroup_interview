@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import lombok.*;
-import lombok.experimental.Accessors;
 
 import java.math.BigDecimal;
 
@@ -16,7 +15,7 @@ import java.math.BigDecimal;
 @ToString
 @Entity
 @Table(name = "t_variable_decrease_contribution_parameters")
-public class VariableDecreaseContributionParametersEntity extends AbstractContributionParametersEntity{
+public class VariableDecreaseContributionParametersEntity extends AbstractContributionParametersEntity {
 
     @Column
     private BigDecimal startPercentage;

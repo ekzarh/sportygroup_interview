@@ -9,16 +9,14 @@ import java.math.BigDecimal;
 import static com.sportygroup.jackpot.processor.service.RandomService.MILLION;
 
 public class FixedPercentageJackpotWinStrategy implements WinStrategy {
-    private final JackpotEntity jackpotEntity;
     private final RandomService randomService;
 
-    public FixedPercentageJackpotWinStrategy(JackpotEntity jackpotEntity, RandomService randomService) {
-        this.jackpotEntity = jackpotEntity;
+    public FixedPercentageJackpotWinStrategy(RandomService randomService) {
         this.randomService = randomService;
     }
 
     @Override
-    public boolean isWinningBet() {
+    public boolean isWinningBet(JackpotEntity jackpotEntity) {
         FixedPercentageWinParametersEntity winParameters =
                 (FixedPercentageWinParametersEntity) jackpotEntity.getWinParameters();
         BigDecimal fixedPercentage = winParameters.getFixedPercentage();

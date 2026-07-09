@@ -1,7 +1,7 @@
 package com.sportygroup.jackpot.processor.strategy;
 
-import com.sportygroup.jackpot.processor.service.RandomService;
+import com.sportygroup.jackpot.processor.model.entity.JackpotEntity;
 
 public interface WinStrategy {
-    boolean isWinningBet();
+    boolean isWinningBet(JackpotEntity jackpotEntity);
 }

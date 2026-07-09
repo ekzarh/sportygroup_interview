@@ -3,11 +3,11 @@ apply from: "$rootDir/gradle/shared-dependencies.gradle"
 
 dependencies {
     implementation "org.springframework.boot:spring-boot-starter-web"
-    implementation project(':jackpot-processor')
+    implementation project(':jackpot-common')
 
     integrationTestImplementation("org.springframework.boot:spring-boot-starter-actuator")
     integrationTestImplementation("org.springframework.boot:spring-boot-starter-web")
-    integrationTestImplementation project(':jackpot-processor')
+    integrationTestImplementation project(':jackpot-common')
 }
 
 bootJar {

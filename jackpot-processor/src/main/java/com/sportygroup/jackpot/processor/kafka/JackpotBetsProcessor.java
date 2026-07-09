@@ -1,6 +1,6 @@
 package com.sportygroup.jackpot.processor.kafka;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
 import com.sportygroup.jackpot.processor.service.JackpotProcessorService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

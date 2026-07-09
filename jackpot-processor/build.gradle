@@ -2,8 +2,9 @@ apply from: "$rootDir/gradle/test.gradle"
 apply from: "$rootDir/gradle/shared-dependencies.gradle"
 
 dependencies {
-    integrationTestImplementation("org.springframework.boot:spring-boot-starter-actuator")
-    integrationTestImplementation("org.springframework.boot:spring-boot-starter-web")
+    implementation project(':jackpot-common')
+
+    integrationTestImplementation project(':jackpot-common')
 }
 
 bootJar {

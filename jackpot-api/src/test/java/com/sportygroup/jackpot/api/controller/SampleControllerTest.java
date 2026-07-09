@@ -1,7 +1,5 @@
 package com.sportygroup.jackpot.api.controller;
 
-import static org.mockito.Mockito.verify;
-
 class SampleControllerTest {
 
 //    private SampleController sampleController;

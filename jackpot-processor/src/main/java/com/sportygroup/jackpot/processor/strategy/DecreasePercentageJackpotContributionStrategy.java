@@ -8,16 +8,9 @@ import java.math.BigDecimal;
 
 @Slf4j
 public class DecreasePercentageJackpotContributionStrategy implements ContributionStrategy {
-    private final BigDecimal betAmount;
-    private final JackpotEntity jackpotEntity;
-
-    public DecreasePercentageJackpotContributionStrategy(JackpotEntity jackpotEntity, BigDecimal betAmount) {
-        this.jackpotEntity = jackpotEntity;
-        this.betAmount = betAmount;
-    }
 
     @Override
-    public BigDecimal getContributionAmount() {
+    public BigDecimal getContributionAmount(JackpotEntity jackpotEntity, BigDecimal betAmount) {
         VariableDecreaseContributionParametersEntity contributionParameters =
                 (VariableDecreaseContributionParametersEntity) jackpotEntity.getContributionParameters();
         BigDecimal contributionMultiplier = contributionParameters.getStartPercentage();

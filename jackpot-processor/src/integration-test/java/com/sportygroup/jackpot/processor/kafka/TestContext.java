@@ -1,6 +1,6 @@
 package com.sportygroup.jackpot.processor.kafka;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.TestConfiguration;

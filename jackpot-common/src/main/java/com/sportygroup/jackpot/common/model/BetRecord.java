@@ -1,8 +1,9 @@
-package com.sportygroup.jackpot.processor.model;
+package com.sportygroup.jackpot.common.model;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 
 import java.math.BigDecimal;
 
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
-public record BetRecord(Long betId, Long userId, Long jackpotId, BigDecimal betAmount) {}
+public record BetRecord(Long betId, Long userId, Long jackpotId, BigDecimal betAmount) {
+}

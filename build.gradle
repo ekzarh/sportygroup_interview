@@ -21,7 +21,6 @@ plugins {
 }
 
 
-
 allprojects {
     group = 'com.sportygroup.interview'
     version = '0.0.1'
@@ -46,15 +45,18 @@ bootJar {
 subprojects {
     apply plugin: 'java'
     apply plugin: 'io.spring.dependency-management'
-    apply plugin: 'org.springframework.boot'
+    if ('jackpot-common' != it.name) {
 
-    jar {
-        enabled = true
-    }
+        apply plugin: 'org.springframework.boot'
 
-    bootJar {
-        enabled = true
-        archiveClassifier = 'boot'
+        jar {
+            enabled = true
+        }
+
+        bootJar {
+            enabled = true
+            archiveClassifier = 'boot'
+        }
     }
 }
 

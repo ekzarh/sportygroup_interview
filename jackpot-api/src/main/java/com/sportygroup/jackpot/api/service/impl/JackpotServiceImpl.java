@@ -1,11 +1,11 @@
 package com.sportygroup.jackpot.api.service.impl;
 
-import com.sportygroup.jackpot.api.model.BetRecord;
 import com.sportygroup.jackpot.api.model.JackpotRewardRecord;
-import com.sportygroup.jackpot.api.model.entity.JackpotRewardEntity;
-import com.sportygroup.jackpot.api.repository.JackpotRewardRepository;
 import com.sportygroup.jackpot.api.service.JackpotService;
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.BetRecord;
+import com.sportygroup.jackpot.common.model.entity.JackpotRewardEntity;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
+import com.sportygroup.jackpot.common.repository.JackpotRewardRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -38,7 +38,7 @@ public class JackpotServiceImpl implements JackpotService {
     public JackpotRewardRecord findJackpotReward(Long betId) {
         Optional<JackpotRewardEntity> rewardEntity = repository.findById(betId);
         return rewardEntity
-                .map(e -> new JackpotRewardRecord(TRUE, e.getUserId(), e.getJackpot().getJackpotId(), e.getRewardAmount()))
+                .map(e -> new JackpotRewardRecord(TRUE, e.getUserId(), e.getJackpotId(), e.getRewardAmount()))
                 .orElseGet(() -> new JackpotRewardRecord(FALSE, null, null, ZERO));
     }
 }

@@ -1,11 +1,13 @@
 package com.sportygroup.jackpot.api.configuration;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.kafka.annotation.EnableKafka;
@@ -27,7 +29,9 @@ import static org.apache.kafka.clients.producer.ProducerConfig.*;
 @EnableKafka
 @Setter
 @Slf4j
-@EnableJpaRepositories(basePackages = {"com.sportygroup.jackpot.api.repository"})
+@ComponentScan(basePackages = {"com.sportygroup.jackpot.common.repository"})
+@EnableJpaRepositories(basePackages = {"com.sportygroup.jackpot.common.repository"})
+@EntityScan(basePackages = {"com.sportygroup.jackpot.common.model"})
 public class AppConfiguration {
 
     public static final String BETS_TOPIC = "jackpot-bets";

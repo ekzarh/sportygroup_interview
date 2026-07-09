@@ -1,19 +1,18 @@
 package com.sportygroup.jackpot.processor.kafka;
 
-import com.sportygroup.jackpot.processor.model.BetEvent;
+import com.sportygroup.jackpot.common.model.entity.JackpotRewardEntity;
+import com.sportygroup.jackpot.common.model.event.BetEvent;
+import com.sportygroup.jackpot.common.repository.JackpotRewardRepository;
 import com.sportygroup.jackpot.processor.model.entity.JackpotContributionEntity;
 import com.sportygroup.jackpot.processor.model.entity.JackpotEntity;
-import com.sportygroup.jackpot.processor.model.entity.JackpotRewardEntity;
 import com.sportygroup.jackpot.processor.repository.JackpotContributionRepository;
 import com.sportygroup.jackpot.processor.repository.JackpotRepository;
-import com.sportygroup.jackpot.processor.repository.JackpotRewardRepository;
 import org.awaitility.core.ConditionFactory;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringJUnitConfig;
 
@@ -28,7 +27,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @SpringBootTest(classes = TestContext.class,
-        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"spring.main.allow-bean-definition-overriding=true"})
 @ActiveProfiles("test")
 @EmbeddedKafka(
@@ -36,7 +34,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
         partitions = 1,
         topics = {BETS_TOPIC})
 @SpringJUnitConfig
-//@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
 public class JackpotBetsProcessorIntegrationTest {
 
     @Autowired
