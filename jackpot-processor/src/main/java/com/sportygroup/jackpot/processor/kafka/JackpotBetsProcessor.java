@@ -24,7 +24,6 @@ public class JackpotBetsProcessor {
     public void listen(ConsumerRecord<String, BetEvent> record, Acknowledgment ack) {
         BetEvent betEvent = record.value();
         log.info("Received bet event partition={}, offset={}, payload={}", record.partition(), record.offset(), betEvent);
-
         try {
             jackpotProcessorService.processBetEvent(betEvent);
             ack.acknowledge();

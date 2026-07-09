@@ -28,6 +28,7 @@ import static com.sportygroup.jackpot.api.configuration.AppConfiguration.BETS_TO
 import static com.sportygroup.jackpot.api.controller.JackpotController.BETS_ENDPOINT;
 import static org.junit.jupiter.api.Assertions.*;
 
+@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
 @SpringBootTest(classes = TestContext.class,
         webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"spring.main.allow-bean-definition-overriding=true"})
@@ -79,6 +80,7 @@ public class JackpotControllerIntegrationTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         JackpotRewardRecord jackpotRewardRecord = response.getBody();
 
+        assertNotNull(jackpotRewardRecord);
         assertNull(jackpotRewardRecord.jackpotId());
         assertFalse(jackpotRewardRecord.isWin());
         assertEquals(BigDecimal.ZERO, jackpotRewardRecord.rewardAmount());
